@@ -1,0 +1,377 @@
+Student Management System
+A full-stack MERN (MongoDB, Express.js, React, Node.js) application for student management with user authentication, role-based access control, and CRUD operations.
+
+📋 Features
+🔐 Authentication & Authorization
+User Registration with email verification
+
+JWT-based authentication
+
+Role-based access control (Student, Admin)
+
+Forgot/Reset password functionality
+
+Email verification with OTP system
+
+Google & Facebook OAuth integration
+
+👨‍🎓 Student Features
+View personal dashboard
+
+Access course materials
+
+Check grades and progress
+
+Update profile information
+
+Email verification required for access
+
+👨‍💼 Admin Features
+Full CRUD operations on student records
+
+Search and filter students
+
+View all student information
+
+Manage user accounts
+
+Dashboard with analytics
+
+🚀 Quick Start
+Prerequisites
+Node.js (v14 or higher)
+
+MongoDB (v4.4 or higher)
+
+npm or yarn
+
+Installation
+Clone the repository
+
+bash
+git clone <repository-url>
+cd student-management-system
+Install backend dependencies
+
+bash
+cd backend
+npm install
+Install frontend dependencies
+
+bash
+cd ../frontend
+npm install
+Set up environment variables
+
+Backend (.env)
+
+env
+NODE_ENV=development
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/mern_auth
+JWT_SECRET=your_jwt_secret_key_here
+JWT_EXPIRE=7d
+
+# Email Configuration (for production)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=your_email@gmail.com
+EMAIL_PASS=your_app_password
+
+# OAuth Configuration (optional)
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+FACEBOOK_APP_ID=your_facebook_app_id
+FACEBOOK_APP_SECRET=your_facebook_app_secret
+
+FRONTEND_URL=http://localhost:5173
+Frontend (.env)
+
+env
+VITE_API_URL=http://localhost:5000
+Run the application
+
+Start MongoDB (if not running)
+
+bash
+# Windows
+mongod
+
+# Mac/Linux
+sudo service mongod start
+# or
+brew services start mongodb
+Start backend server
+
+bash
+cd backend
+npm run dev
+Start frontend development server
+
+bash
+cd frontend
+npm run dev
+Access the application
+
+Frontend: http://localhost:5173
+
+Backend API: http://localhost:5000
+
+📁 Project Structure
+text
+student-management-system/
+├── backend/
+│   ├── config/
+│   │   ├── db.js           # Database connection
+│   │   └── oauth.js        # OAuth configuration
+│   ├── controllers/
+│   │   ├── auth.js         # Authentication logic
+│   │   └── student.js      # Student CRUD operations
+│   ├── middleware/
+│   │   ├── auth.js         # Authentication middleware
+│   │   ├── error.js        # Error handling middleware
+│   │   └── passport.js     # OAuth strategies
+│   ├── models/
+│   │   ├── User.js         # User schema
+│   │   └── Student.js      # Student schema
+│   ├── routes/
+│   │   ├── auth.js         # Authentication routes
+│   │   ├── student.js      # Student routes
+│   │   └── user.js         # User routes
+│   ├── scripts/            # Database migration scripts
+│   └── server.js           # Entry point
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── ProtectedRoute.jsx
+│   │   │   └── VerifiedRoute.jsx
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
+│   │   ├── pages/
+│   │   │   ├── Login.jsx
+│   │   │   ├── Signup.jsx
+│   │   │   ├── OTPVerification.jsx
+│   │   │   ├── ForgotPassword.jsx
+│   │   │   ├── ResetPassword.jsx
+│   │   │   ├── Home.jsx
+│   │   │   ├── UnverifiedHome.jsx
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   └── StudentDashboard.jsx
+│   │   ├── services/
+│   │   │   └── studentService.jsx
+│   │   └── routes/
+│   │       └── routes.jsx
+│   └── index.html
+│
+└── README.md
+🔧 API Endpoints
+Authentication
+Method	Endpoint	Description	Access
+POST	/api/auth/register	Register new user	Public
+POST	/api/auth/login	User login	Public
+GET	/api/auth/me	Get current user	Private
+POST	/api/auth/logout	User logout	Private
+POST	/api/auth/forgotpassword	Request password reset	Public
+PUT	/api/auth/resetpassword/:token	Reset password	Public
+PUT	/api/auth/changepassword	Change password	Private
+GET	/api/auth/verify-email/:token	Verify email	Public
+Student Management
+Method	Endpoint	Description	Access
+GET	/api/students	Get all students	Admin
+GET	/api/students/me	Get current student profile	Student
+POST	/api/students	Create student	Admin
+PUT	/api/students/:id	Update student	Admin
+DELETE	/api/students/:id	Delete student	Admin
+👥 User Roles
+Student
+Can register and verify email
+
+Access personal dashboard
+
+View course information
+
+Update personal profile
+
+Cannot access admin features
+
+Admin
+All student permissions
+
+Manage all student records
+
+Access admin dashboard
+
+Perform CRUD operations on students
+
+View system analytics
+
+📊 Database Schema
+User Model
+javascript
+{
+  name: String,          // Required
+  email: String,         // Required, Unique
+  password: String,      // Required, Hashed
+  role: String,          // 'student' or 'admin'
+  isVerified: Boolean,   // Default: false
+  studentProfile: ObjectId, // Reference to Student
+  verificationToken: String,
+  verificationExpire: Date,
+  resetPasswordToken: String,
+  resetPasswordExpire: Date,
+  createdAt: Date
+}
+Student Model
+javascript
+{
+  name: String,          // Required
+  email: String,         // Required, Unique
+  course: String,        // Required
+  enrollmentDate: Date,  // Default: now
+  registrationDate: Date, // Default: now
+  user: ObjectId,        // Reference to User
+  createdAt: Date
+}
+🔐 Security Features
+Password hashing with bcrypt
+
+JWT tokens for authentication
+
+Email verification system
+
+Rate limiting on authentication endpoints
+
+CORS protection
+
+Helmet.js for security headers
+
+Input validation and sanitization
+
+🚀 Deployment
+Backend Deployment (Render/Heroku)
+bash
+# Install production dependencies
+npm install --only=production
+
+# Set environment variables
+# Build and start
+npm start
+Frontend Deployment (Vercel/Netlify)
+bash
+# Build for production
+npm run build
+
+# Deploy build folder
+🧪 Testing
+Run tests
+bash
+# Backend tests
+cd backend
+npm test
+
+# Frontend tests
+cd frontend
+npm test
+Test Users
+Admin: admin@example.com / admin123
+
+Student: student@example.com / student123
+
+🐛 Troubleshooting
+Common Issues
+MongoDB Connection Error
+
+Ensure MongoDB is running: mongod
+
+Check connection string in .env file
+
+Port Already in Use
+
+Change PORT in .env file
+
+Kill process using port: sudo lsof -ti:5000 | xargs kill -9
+
+CORS Errors
+
+Check FRONTEND_URL in backend .env
+
+Ensure proper CORS configuration
+
+Email Not Sending
+
+Check email credentials in .env
+
+Enable less secure apps for Gmail
+
+Use app-specific password
+
+Debug Commands
+bash
+# Check MongoDB connection
+mongosh --eval "db.adminCommand('ping')"
+
+# Check backend logs
+cd backend && npm run dev
+
+# Check frontend logs
+cd frontend && npm run dev
+📱 Features in Development
+Real-time notifications
+
+File upload for assignments
+
+Calendar integration
+
+Grade analytics
+
+Mobile responsive design
+
+Chat functionality
+
+Payment integration
+
+API documentation (Swagger)
+
+🤝 Contributing
+Fork the repository
+
+Create a feature branch: git checkout -b feature/amazing-feature
+
+Commit changes: git commit -m 'Add amazing feature'
+
+Push to branch: git push origin feature/amazing-feature
+
+Open a Pull Request
+
+📄 License
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+👏 Acknowledgments
+MERN Stack
+
+React Router
+
+Tailwind CSS
+
+JWT
+
+Passport.js
+
+📞 Support
+For support, email: support@example.com or create an issue in the repository.
+
+Note: This is a development version. For production deployment, ensure proper security measures are implemented, including:
+
+Secure environment variables
+
+SSL/TLS encryption
+
+Rate limiting
+
+Input validation
+
+Regular security audits
+
+Made with ❤️ by the Student Management Team
